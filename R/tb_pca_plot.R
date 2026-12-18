@@ -44,9 +44,9 @@
 #             numeric cover or abundance values are accepted.
 #
 # groups    : Data frame with two columns:
-#             - stand: site identifier;
-#             - group: cluster membership (e.g. G1, G2, G3).
-#             Site order is automatically matched to veg.
+#             - first column: site identifier;
+#             - second column: cluster membership (e.g. G1, G2, G3).
+#             Column names are arbitrary. Rows are matched to veg by site ID.
 #
 # transformation : "hellinger" (default) or "chord". The chord option
 #                  uses vegan::decostand(method = "normalize").
@@ -350,14 +350,23 @@ tb_pca_plot <- function(
 
   veg <- as.matrix(veg)
 
+  if (!is.data.frame(groups) || ncol(groups) != 2L) {
+    stop(
+      "groups deve essere un data frame con due colonne: ID rilievo e gruppo."
+    )
+  }
+
+  site_ids <- rownames(veg)
+  group_site_ids <- as.character(groups[[1L]])
+
   if (
-    is.null(rownames(veg)) ||
-      !all(c("stand", "group") %in% names(groups)) ||
-      anyDuplicated(groups$stand) ||
-      !setequal(rownames(veg), as.character(groups$stand))
+    is.null(site_ids) ||
+      anyDuplicated(site_ids) ||
+      anyDuplicated(group_site_ids) ||
+      !setequal(site_ids, group_site_ids)
   ) {
     stop(
-      "Controllare la corrispondenza tra rilievi e groups. La prima colonna deve contenere gli ID dei rilievi, la seconda i gruppi."
+      "Gli ID nella prima colonna di groups devono corrispondere uno a uno ai nomi di riga di veg."
     )
   }
 
@@ -365,11 +374,9 @@ tb_pca_plot <- function(
     stop("veg deve contenere valori numerici >= 0, senza NA.")
   }
 
-  colnames(groups) <- c("stand", "group")
-
   # Align groups with the vegetation matrix
   gr <- factor(as.character(
-    groups$group[match(rownames(veg), groups$stand)]
+    groups[[2L]][match(site_ids, group_site_ids)]
   ))
 
   if (anyNA(gr) || nlevels(gr) < 2) {
