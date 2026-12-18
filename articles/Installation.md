@@ -3,7 +3,7 @@
 ``` r
 
 library(iPastoralist)
-#> iPastoralist 2.3.3
+#> iPastoralist 2.3.4
 #> see https://marcopittarello.github.io/iPastoralist/ for documentation and examples
 ```
 

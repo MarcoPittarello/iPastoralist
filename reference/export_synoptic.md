@@ -127,5 +127,5 @@ if (requireNamespace("openxlsx", quietly = TRUE)) {
   )
   unlink(output_file)
 }
-#> Tabella sinottica esportata: /tmp/Rtmpj1Z4rE/file194e1071e810.xlsx
+#> Tabella sinottica esportata: /tmp/Rtmp6uBByn/file1a6663072d35.xlsx
 ```

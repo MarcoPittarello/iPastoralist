@@ -8,17 +8,17 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/MarcoPittarello/iPastoralist.git/blob/v2.3.3/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/MarcoPittarello/iPastoralist.git/blob/main/DESCRIPTION)
 
 Pittarello M (2026). *iPastoralist: Management, conversion, and analyses
 of vegetation data derived from phytosociological and point-quadrat
-method surveys*. R package version 2.3.3,
+method surveys*. R package version 2.3.4,
 <https://marcopittarello.github.io/iPastoralist>.
 
     @Manual{,
       title = {iPastoralist: Management, conversion, and analyses of vegetation data derived from phytosociological and point-quadrat method surveys},
       author = {Marco Pittarello},
       year = {2026},
-      note = {R package version 2.3.3},
+      note = {R package version 2.3.4},
       url = {https://marcopittarello.github.io/iPastoralist},
     }
